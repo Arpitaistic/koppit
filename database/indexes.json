@@ -1,0 +1,17 @@
+[
+  {
+    "collection": "users",
+    "key": {
+      "email": 1
+    },
+    "unique": true
+  },
+  {
+    "collection": "orders",
+    "key": {
+      "userId": 1,
+      "idemKey": 1
+    },
+    "unique": true
+  }
+]

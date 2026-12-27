@@ -1,0 +1,45 @@
+html body dialog.page.done{color-scheme:light;padding:0;color:#141110;background:#EBD3C3 url(receipt-bg.webp) center/cover no-repeat!important}
+html body dialog.page.done #body{display:block;max-width:none;margin:0;padding:0}
+html body dialog.page.done #body>*{animation:none}
+html body dialog.page.done>[data-a=close]{background:#FFFCF7;color:#141110}
+.dn{display:flex;min-height:100dvh;box-sizing:border-box;padding:72px 16px 32px;font-family:'Plus Jakarta Sans',sans-serif}
+.dn-wrap{margin:auto;width:100%;max-width:500px;filter:drop-shadow(0 22px 30px #5a3a2a33);animation:dn-up .6s cubic-bezier(.2,.8,.2,1) both}
+.dn-card{position:relative;padding:28px 32px 36px;border-radius:24px;background:#FFFCF7;text-align:left;-webkit-mask:radial-gradient(circle at 50% 100%,#0000 11px,#000 11.5px) 0 0/36px 100%;mask:radial-gradient(circle at 50% 100%,#0000 11px,#000 11.5px) 0 0/36px 100%;-webkit-mask-repeat:round no-repeat;mask-repeat:round no-repeat}
+.dn-card>*{animation:dn-in .45s both}
+.dn-card>:nth-child(3){animation-delay:.12s}.dn-card>:nth-child(4){animation-delay:.18s}.dn-card>:nth-child(5){animation-delay:.24s}.dn-card>:nth-child(n+7){animation-delay:.45s}
+.dn-card>.dn-badge{position:absolute;top:14px;right:14px;width:92px;height:92px;animation:dn-pop .7s .35s cubic-bezier(.2,1.6,.4,1) both}
+.dn-badge svg{width:100%;height:100%;fill:#DDBCF5}
+.dn-badge span{position:absolute;inset:0;display:grid;place-content:center;padding:0 16px;text-align:center;rotate:-8deg;font:800 17px/1.1 Outfit,sans-serif}
+.dn-logo{margin:0 0 28px;font:800 30px/1 Outfit,sans-serif;letter-spacing:-.03em}.dn-logo i{color:#FF762B;font-style:normal}
+html body dialog.page.done .dn h1{margin:0;font:800 clamp(22px,6vw,29px)/1.15 Outfit,sans-serif;letter-spacing:-.02em;color:#141110}
+.dn-ref{margin:4px 0 14px;color:#5e5650;overflow-wrap:anywhere}
+.dn-info{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;margin:0 0 6px;padding:10px 14px;border:1px solid #14111021;border-radius:14px;font-size:14px}
+.dn-info div{display:flex;gap:8px;min-width:0}.dn-info dt{color:#6d645d}.dn-info dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.dn ul{margin:0;padding:0;list-style:none;animation:none!important}
+.dn li{display:flex;align-items:center;gap:16px;padding:9px 0;border-bottom:1px solid #14111017;animation:dn-in .45s calc(.3s + var(--i)*90ms) both}
+.dn li img{width:64px;height:64px;flex:none;object-fit:cover;border-radius:12px;transition:translate .25s,rotate .25s}
+.dn li:hover img{translate:0 -3px;rotate:-3deg}
+.dn li div{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.dn li em{font-style:normal;font-size:13px;padding:3px 12px;border-radius:99px;background:#DDBCF555}
+.dn-sum{padding-top:8px}.dn-sum p{display:flex;justify-content:space-between;gap:12px;margin:5px 0}
+.dn-free{color:#6F32B5;font-weight:800}
+.dn-sum p.dn-total{align-items:center;margin-top:10px;padding:12px 16px;border-radius:14px;background:#DDBCF5;font:800 18px Outfit,sans-serif}
+.dn-total b{font-size:26px;font-variant-numeric:tabular-nums}
+html body dialog.page.done .dn button{display:block;margin:0 auto;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+html body dialog.page.done .dn button.dn-cta{width:100%;height:54px;margin-top:14px;border:0;border-radius:99px;background:#1f1b19;color:#FFFCF7;font-size:16px;font-weight:800;transition:translate .2s,box-shadow .2s,scale .1s}
+html body dialog.page.done .dn button.dn-cta:hover{translate:0 -3px;box-shadow:0 14px 20px -12px #1f1b19}html body dialog.page.done .dn button.dn-cta:active{scale:.98}
+html body dialog.page.done .dn button.dn-link{min-height:44px;padding:0 12px;border:0;background:none;color:#3f3833;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+html body dialog.page.done .dn button:focus-visible{outline:3px solid #FF762B;outline-offset:2px}
+.dn small{display:block;text-align:center;font-size:12px;color:#6d645d;overflow-wrap:anywhere}
+@keyframes dn-up{from{opacity:0;translate:0 36px}}@keyframes dn-in{from{opacity:0;translate:0 10px}}@keyframes dn-pop{from{opacity:0;scale:.3;rotate:-40deg}}
+@media(max-width:480px){.dn{padding:72px 10px 20px}.dn-card{padding:22px 18px 34px}.dn-logo{margin-bottom:44px}.dn-card>.dn-badge{width:76px;height:76px}.dn-badge span{font-size:14px}.dn-info{grid-template-columns:1fr}.dn li{gap:12px}.dn li img{width:56px;height:56px}}
+@media print{body>*:not(#root),#root>*:not(dialog){display:none}html body dialog.page.done{background:#fff!important}.dn-wrap{filter:none}.dn-card{-webkit-mask:none;mask:none}.dn *{animation:none!important}.dn button,dialog.done>[data-a=close],.kmute{display:none!important}}
+@media(prefers-reduced-motion:reduce){.dn *,.dn-wrap{animation:none!important;transition:none!important}}
+.dn{font-size:15px;line-height:1.4}
+html body dialog.page.done .dn-card :is(p,li,li b,li span,dd,dt){font-size:inherit}
+html body dialog.page.done .dn-card p.dn-logo{font-size:30px}html body dialog.page.done .dn-card p.dn-total{font-size:18px}
+html body dialog.page.done .dn li em{font:700 13px 'Plus Jakarta Sans',sans-serif;color:#141110}
+html body dialog.page.done .dn .dn-info{font-size:14px}
+.dn-card .dn-logo{margin-bottom:46px!important}
+html body dialog.page.done[open]{display:block;animation:none;font-size:15px}
+html body dialog.page.done>.kmute{position:absolute;top:18px;right:16px;left:auto;bottom:auto}

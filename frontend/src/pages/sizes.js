@@ -1,0 +1,3 @@
+window.kcSizes={"lavender-hoodie":["S","M","L","XL"],"chunky-sneakers":["UK 5","UK 6","UK 7","UK 8","UK 9","UK 10"]};
+window.kcSave=(f,a)=>{clearTimeout(window.kcT);let n=f.closest("#body")?.querySelector(".autosave");n&&(n.textContent="Saving…");window.kcT=setTimeout(()=>{let d=Object.fromEntries(new FormData(f));delete d.payment;for(let k in d)k.startsWith("size_")&&delete d[k];d.name&&d.name.trim()&&a.user&&a.profile(d)},800)};
+document.addEventListener("click",e=>{let b=e.target.closest&&e.target.closest("button"),f=b&&b.type==="submit"&&b.form;f&&!e.defaultPrevented&&(e.preventDefault(),f.reportValidity()&&f.dispatchEvent(new Event("submit",{bubbles:!0,cancelable:!0})))});

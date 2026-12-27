@@ -1,0 +1,202 @@
+[
+  {
+    "_id": "lava-lamp",
+    "name": "Lava Lamp",
+    "category": "room",
+    "price": 1299,
+    "description": "A statement mood lamp that adds a little atmosphere to your space.",
+    "features": "Cream dome shade|Purple and amber lava globe|Front dial",
+    "image": "p/lava-lamp.webp",
+    "position": 0
+  },
+  {
+    "_id": "retro-speaker",
+    "name": "Retro Speaker",
+    "category": "tech",
+    "price": 1499,
+    "description": "Old-school shape, see-through lilac shell, main character sound corner.",
+    "features": "Translucent lilac body|Carry handle|Front dials and display",
+    "image": "p/retro-speaker.webp",
+    "position": 1
+  },
+  {
+    "_id": "smiley-planter",
+    "name": "Smiley Planter (plant included)",
+    "category": "room",
+    "price": 449,
+    "description": "A happy little plant buddy for your favourite corner.",
+    "features": "Plant included|Cream pot with a smiley face|Little feet",
+    "image": "p/smiley-planter.webp",
+    "position": 2
+  },
+  {
+    "_id": "disco-ball",
+    "name": "Disco Ball",
+    "category": "room",
+    "price": 599,
+    "description": "A reflective statement piece that brings playful energy to any room.",
+    "features": "Mirror tiles|Hanging chain",
+    "image": "p/disco-ball.webp",
+    "position": 3
+  },
+  {
+    "_id": "pixel-keycaps",
+    "name": "Pixel Keycaps",
+    "category": "desk",
+    "price": 699,
+    "description": "Colourful keycaps that make your everyday desk more expressive.",
+    "features": "Pixel icon designs|Pink, blue and white mix|Keyboard not included",
+    "image": "p/pixel-keycaps.webp",
+    "position": 4
+  },
+  {
+    "_id": "flower-mug",
+    "name": "Flower Mug",
+    "category": "desk",
+    "price": 399,
+    "description": "A playful mug made for slow mornings.",
+    "features": "Butter yellow finish|Raised flower|Wavy checker base",
+    "image": "p/flower-mug.webp",
+    "position": 5
+  },
+  {
+    "_id": "flower-headphones",
+    "name": "Flower Headphones",
+    "category": "tech",
+    "price": 1999,
+    "description": "Cherry-red cans with a flower on the side. Volume up, vibe up.",
+    "features": "Over-ear shape|Cream cushions|Flower and checker details",
+    "image": "p/flower-headphones.webp",
+    "position": 6
+  },
+  {
+    "_id": "checker-keyboard",
+    "name": "Checker Keyboard Set",
+    "category": "desk",
+    "price": 2499,
+    "description": "A statement keyboard with checker-era energy.",
+    "features": "Lilac, cream and yellow keys|Mouse and desk mat in the photo are separate items",
+    "image": "p/checker-keyboard.webp",
+    "position": 7
+  },
+  {
+    "_id": "flower-tote",
+    "name": "Flower Tote",
+    "category": "carry",
+    "price": 499,
+    "description": "An expressive everyday tote for your essentials.",
+    "features": "Bright orange canvas look|Long straps|Big flower print",
+    "image": "p/flower-tote.webp",
+    "position": 8
+  },
+  {
+    "_id": "checker-bottle",
+    "name": "Checker Bottle",
+    "category": "carry",
+    "price": 699,
+    "description": "A colourful hydration buddy for everyday adventures.",
+    "features": "Mint green body|Black loop cap|Flower and checker print",
+    "image": "p/checker-bottle.webp",
+    "position": 9
+  },
+  {
+    "_id": "crescent-sling",
+    "name": "Crescent Sling",
+    "category": "carry",
+    "price": 899,
+    "description": "A bold crescent sling for hands-free days.",
+    "features": "Cobalt blue|White zipper|Adjustable strap",
+    "image": "p/crescent-sling.webp",
+    "position": 10
+  },
+  {
+    "_id": "round-sunglasses",
+    "name": "Round Sunglasses",
+    "category": "carry",
+    "price": 599,
+    "description": "Round tortoiseshell shades that finish the fit.",
+    "features": "Deep olive lenses|Gold flower hinges",
+    "image": "p/round-sunglasses.webp",
+    "position": 11
+  },
+  {
+    "_id": "chunky-sneakers",
+    "name": "Chunky Sneakers",
+    "category": "wear",
+    "price": 1999,
+    "description": "Everyday sneakers with a playful statement sole.",
+    "features": "White upper|Chunky yellow sole|Lilac flower detail",
+    "image": "p/chunky-sneakers.webp",
+    "position": 12
+  },
+  {
+    "_id": "fuzzy-socks",
+    "name": "Fuzzy Socks",
+    "category": "wear",
+    "price": 249,
+    "description": "Cosy socks with a soft-launch kind of cute.",
+    "features": "Pink fuzzy look|White cuffs|Embroidered daisy",
+    "image": "p/fuzzy-socks.webp",
+    "position": 13
+  },
+  {
+    "_id": "lavender-hoodie",
+    "name": "Lavender Hoodie",
+    "category": "wear",
+    "price": 1499,
+    "description": "An easy layer with a relaxed feel.",
+    "features": "Lavender shade|Embroidered flower|Drawstring hood",
+    "image": "p/lavender-hoodie.webp",
+    "position": 14
+  },
+  {
+    "_id": "bucket-hat",
+    "name": "Bucket Hat",
+    "category": "wear",
+    "price": 499,
+    "description": "An easy statement piece for sunny fits.",
+    "features": "Bright orange|Embroidered daisy",
+    "image": "p/bucket-hat.webp",
+    "position": 15
+  },
+  {
+    "_id": "flower-power-bank",
+    "name": "Flower Power Bank",
+    "category": "tech",
+    "price": 1199,
+    "description": "A charging buddy with its own cable and a lot of personality.",
+    "features": "Smoky see-through body|Attached USB-C cable|10,000 mAh (to be confirmed)",
+    "image": "p/flower-power-bank.webp",
+    "position": 16
+  },
+  {
+    "_id": "bloom-earbuds",
+    "name": "Bloom Earbuds",
+    "category": "tech",
+    "price": 1799,
+    "description": "Cream earbuds in a flower-printed case.",
+    "features": "Clear flip lid|Lilac wave and flower design",
+    "image": "p/bloom-earbuds.webp",
+    "position": 17
+  },
+  {
+    "_id": "instant-camera",
+    "name": "Pink Instant Camera",
+    "category": "tech",
+    "price": 4999,
+    "description": "Snap it, shake it, stick it on the wall.",
+    "features": "Pastel pink body|Wrist strap with flower charm",
+    "image": "p/instant-camera.webp",
+    "position": 18
+  },
+  {
+    "_id": "phone-stand",
+    "name": "Clear Fold Phone Stand",
+    "category": "tech",
+    "price": 349,
+    "description": "A clear foldable stand for hands-free scrolling.",
+    "features": "Foldable hinge|Lilac grips|Phone not included",
+    "image": "p/phone-stand.webp",
+    "position": 19
+  }
+]

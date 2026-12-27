@@ -1,0 +1,48 @@
+html body dialog.bag{position:fixed;inset:0;margin:auto;width:min(1100px,calc(100% - 32px));max-width:none;height:min(620px,calc(100dvh - 32px));max-height:none;padding:0;border:0;border-radius:26px;overflow:hidden;background:#FAF3E9;color:#24211F;box-shadow:0 30px 70px -24px #24211F66;color-scheme:light}
+html body dialog.bag[open]{animation:bg-in .35s cubic-bezier(.2,.8,.2,1)}
+html body dialog.bag::backdrop{background:#24211F40;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html body dialog.bag[data-closing]{animation:bg-out .22s ease forwards}
+html body dialog.bag>[data-a=close]{position:absolute;top:12px;left:20px;right:auto;z-index:3;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#24211F;font-size:20px}
+html body dialog.bag #body{height:100%;margin:0;padding:0}
+html body dialog.bag #body>*{animation:none}
+.bg{display:grid;grid-template-columns:55fr 45fr;grid-template-rows:100%;height:100%;font-family:'Plus Jakarta Sans',sans-serif;text-align:left}
+.bg-cart{display:flex;flex-direction:column;min-width:0;min-height:0;padding:64px 32px 24px}
+.bg-progress{height:5px;flex:none;border-radius:9px;background:#24211F1a;overflow:hidden}
+.bg-progress i{display:block;height:100%;background:#FF762E;transition:width .5s}
+html body dialog.bag .bg h2{margin:16px 0 4px;font:800 40px/1.1 Outfit,sans-serif;letter-spacing:-.03em;color:#24211F}
+.bg-items{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;margin:0;padding:0;list-style:none}
+.bg-items li{display:flex;align-items:center;gap:20px;padding:14px 0;border-bottom:1px solid #24211F1f;animation:bg-item .4s calc(.1s + var(--i)*70ms) both}
+.bg-items li.out{animation:bg-gone .22s forwards}
+.bg-items img{width:96px;height:84px;flex:none;object-fit:cover;border-radius:14px}
+.bg-items li>div{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.bg-qty{display:flex;align-items:center;gap:12px;margin-top:6px}
+html body dialog.bag .bg-qty button{width:36px;height:36px;margin:0;padding:0;border:1px solid #24211F40;border-radius:50%;background:transparent;color:#24211F;font-size:20px;line-height:1;cursor:pointer;transition:scale .1s,background .2s}
+html body dialog.bag .bg-qty button:active{scale:.9}html body dialog.bag .bg-qty button:disabled{opacity:.35;cursor:default}
+.bg-qty output{min-width:2ch;text-align:center;animation:bg-pop .3s}
+html body dialog.bag button.bg-remove{align-self:flex-start;width:auto;height:auto;min-height:32px;margin:0;padding:0;border:0;background:none;color:#6d645d;font:600 12px 'Plus Jakarta Sans',sans-serif;text-decoration:underline;cursor:pointer}
+.bg-sum{flex:none;padding-top:12px}
+.bg-sum p{display:flex;justify-content:space-between;gap:12px;margin:4px 0}.bg-sum b{font-weight:500;animation:bg-pop .3s}
+.bg-sum p.bg-pill{display:inline-flex;margin-bottom:8px;padding:6px 16px;border-radius:99px;background:#DDB9F499;font-size:14px}
+.bg-sum .free b{color:#6B3FA0;font-weight:700}
+.bg-sum p.total,.bg-sum p.total b{font:800 24px Outfit,sans-serif}
+html body dialog.bag button.bg-go{display:block;width:100%;height:54px;flex:none;margin:12px 0 0;border:0;border-radius:99px;background:#FF762E;color:#24211F;font:800 18px Outfit,sans-serif;cursor:pointer;transition:translate .2s,box-shadow .2s,scale .1s}
+html body dialog.bag button.bg-go:hover{translate:0 -3px;box-shadow:0 12px 20px -12px #FF762E}html body dialog.bag button.bg-go:active{scale:.98}
+html body dialog.bag button:focus-visible{outline:3px solid #24211F;outline-offset:2px}
+.bg-empty{flex:1}
+.bg-photo{margin:0;padding:16px 16px 16px 0;min-width:0;min-height:0}
+.bg-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:88% 50%;border-radius:22px;animation:bg-photo .6s .1s both}
+@keyframes bg-in{from{opacity:0;scale:.95}}@keyframes bg-out{to{opacity:0;scale:.95}}
+@keyframes bg-item{from{opacity:0;translate:0 12px}}@keyframes bg-gone{to{opacity:0;translate:-24px 0}}
+@keyframes bg-photo{from{opacity:0;translate:24px 0}}@keyframes bg-pop{from{opacity:.2;translate:0 5px}}
+@media(max-width:759px){
+html body dialog.bag{height:auto;max-height:calc(100dvh - 24px);width:calc(100% - 24px);overflow-x:hidden;overflow-y:auto}
+html body dialog.bag #body{height:auto}
+.bg{display:block;height:auto}
+.bg-cart{padding:60px 20px 0}
+.bg-items{overflow:visible}.bg-items li{gap:14px}.bg-items img{width:76px;height:76px}
+.bg-sum{position:sticky;bottom:0;z-index:2;background:#FAF3E9;padding-bottom:12px}
+.bg-photo{padding:8px 12px 12px}.bg-photo img{height:240px}}
+@media(max-height:560px) and (min-width:760px){.bg-cart{overflow-y:auto}.bg-items{flex:none;overflow:visible}}
+@media(prefers-reduced-motion:reduce){html body dialog.bag,html body dialog.bag[open],.bg *{animation:none!important;transition:none!important}}
+html body dialog.bag>.kmute{position:absolute;top:19px;left:72px;right:auto;bottom:auto}
+@media(max-width:759px){html body dialog.bag{height:fit-content}html body dialog.bag>.kmute{left:auto;right:20px}}
