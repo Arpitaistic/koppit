@@ -3,6 +3,7 @@ import * as ReactDOM from "react-dom";
 import { createRoot } from "react-dom/client";
 import * as jsx from "react/jsx-runtime";
 import { PRODUCTS, DETAILS, CATEGORIES, COLOURS, findProduct, productImage, capitalize } from "./data/products.js";
+import PookieWidget from "./PookieWidget.jsx";
 
 var s1 = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 function P0() {
@@ -191,13 +192,18 @@ function useStored(t, a) {
 var api = async (t, a) => {
     let l = await fetch(
         "/api" + t,
-        a && {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(a),
-        },
+        a
+          ? {
+              method: "POST",
+              credentials: "include",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(a),
+            }
+          : {
+              credentials: "include",
+            },
       ),
       e = await l.json();
     if (!l.ok) throw Error(e.message);
@@ -1580,6 +1586,7 @@ function App() {
       <Sheet m={d} shop={Ha} />
       {O && !d && <div className="toast">{O}</div>}
       {s && <O1 w={s} done={() => h(null)} />}
+        <PookieWidget shop={Ha} />
     </React.Fragment>
   );
 }

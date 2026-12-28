@@ -7,6 +7,7 @@ import { randomBytes, createHmac, timingSafeEqual } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { ObjectId } from "mongodb";
 import { db, client } from "./db.js";
+import chat from "./chat.js";
 import { sendOrderEmail } from "./mail.js";
 
 await client.connect();
@@ -187,7 +188,8 @@ app.post("/api/pay/verify", async (req, res) => {
   if (paid.modifiedCount) await sendOrderEmail(user, order);
   res.json({ status: "Placed" });
 });
-
+const chatLimit = rateLimit({ windowMs: 60_000, limit: 15, message: { message: "Too many messages. Wait a minute." } });
+app.post("/api/chat", chatLimit, chat(products));
 app.use("/api", (req, res) => res.status(404).json({ message: "Not available" }));
 // Lets you run the whole site locally from one address
 app.use(express.static(fileURLToPath(new URL("../frontend/dist", import.meta.url))));
