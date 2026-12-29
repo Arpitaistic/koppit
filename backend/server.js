@@ -188,6 +188,40 @@ app.post("/api/pay/verify", async (req, res) => {
   if (paid.modifiedCount) await sendOrderEmail(user, order);
   res.json({ status: "Placed" });
 });
+
+app.post("/api/pay/qr", async (req, res) => {
+  await needUser(req);
+  try {
+    if (!payKey) return res.json({ qrAvailable: false });
+    const amount = Math.round(Number(req.body?.amount || 0) * 100);
+    if (!amount) return res.json({ qrAvailable: false });
+
+    const auth = Buffer.from(`${payKey}:${RAZORPAY_KEY_SECRET}`).toString("base64");
+    const r = await fetch("https://api.razorpay.com/v1/payments/qr_codes", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Basic ${auth}`,
+      },
+      body: JSON.stringify({
+        type: "upi_qr",
+        name: "KOPPIT",
+        usage: "single_use",
+        fixed_amount: true,
+        payment_amount: amount,
+        description: "KOPPIT UPI order payment",
+        close_by: Math.floor(Date.now() / 1000) + 15 * 60,
+      }),
+    });
+
+    if (!r.ok) return res.json({ qrAvailable: false });
+    const data = await r.json();
+    res.json({ qrAvailable: Boolean(data.image_url), imageUrl: data.image_url, id: data.id });
+  } catch {
+    res.json({ qrAvailable: false });
+  }
+});
+
 const chatLimit = rateLimit({ windowMs: 60_000, limit: 15, message: { message: "Too many messages. Wait a minute." } });
 app.post("/api/chat", chatLimit, chat(products));
 app.use("/api", (req, res) => res.status(404).json({ message: "Not available" }));

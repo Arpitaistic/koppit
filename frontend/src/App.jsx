@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import * as jsx from "react/jsx-runtime";
 import { PRODUCTS, DETAILS, CATEGORIES, COLOURS, findProduct, productImage, capitalize } from "./data/products.js";
 import PookieWidget from "./PookieWidget.jsx";
+import UpiPayment from "./UpiPayment.jsx";
 
 var s1 = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 function P0() {
@@ -804,6 +805,18 @@ function Sheet({ m: t, shop: a }) {
     );
   }
   if (t?.v === "checkout") i = <Checkout a={a} />;
+  if (t?.v === "upi") {
+    i = (
+      <UpiPayment
+        shop={{ ...a, all: PRODUCTS, img: productImage }}
+        onBack={() => a.open("checkout")}
+        onCheckQr={(amount) =>
+          api("/pay/qr", { amount }).catch(() => ({ qrAvailable: false }))
+        }
+        onPay={(app) => a.payUpi(window.kcPendingOrder || {}, app)}
+      />
+    );
+  }
   t?.v === "done" && (i = <window.KCDone jsx={jsx} React={React} shop={a} all={PRODUCTS} img={productImage} />);
   t?.v === "bag" && (i = <window.KCBag jsx={jsx} React={React} shop={a} all={PRODUCTS} img={productImage} />);
   return (
@@ -865,7 +878,7 @@ function Sheet({ m: t, shop: a }) {
         className={
           t?.v === "me" && !a.user
             ? "auth"
-            : t?.v === "me" || t?.v === "checkout" || t?.v === "done"
+            : t?.v === "me" || t?.v === "checkout" || t?.v === "upi" || t?.v === "done"
               ? "page " + t.v
               : t?.v
         }
@@ -1221,6 +1234,10 @@ function App() {
           ...d,
         };
         if (d && d.payment !== "cod") {
+          if (d.payment === "upi") {
+            window.kcPendingOrder = { ...d };
+            return m({ v: "upi" });
+          }
           if (!pt) return r("Payment screens open on the live site. Choose cash on delivery here.");
           if (!U.razorpayKey) return r("Online payments are not set up yet");
           await api("/auth/profile", {
@@ -1365,6 +1382,72 @@ function App() {
             v: "done",
           }));
       }),
+      payUpi: async (d = {}, preferredApp = "upi") => {
+        if (!st) {
+          r("Log in to check out");
+          m({ v: "me" });
+          return;
+        }
+        let who = { ...st, ...d };
+        if (!["phone", "address", "city", "state", "pincode"].every((S) => who[S])) {
+          r("Add your delivery details first");
+          m({ v: "me" });
+          return;
+        }
+        if (!pt) throw Error("Payment screens open on the live site. Choose cash on delivery here.");
+        if (!U.razorpayKey) throw Error("Online payments are not set up yet");
+
+        await api("/auth/profile", { ...d, payment: void 0 });
+        await cm("https://checkout.razorpay.com/v1/checkout.js");
+        let S = await api("/pay/start", {
+          ...dm(),
+          customer: { ...who, payment: "upi", pic: void 0 },
+        });
+
+        await new Promise((resolve, reject) => {
+          m(null);
+          new Razorpay({
+            key: U.razorpayKey,
+            order_id: S.id,
+            amount: S.amount,
+            currency: "INR",
+            name: "KOPPIT*",
+            prefill: {
+              name: who.name,
+              email: st.email,
+              contact: who.phone,
+              method: "upi",
+            },
+            modal: {
+              ondismiss: () => {
+                r("Payment cancelled");
+                resolve();
+              },
+            },
+            handler: async (A) => {
+              try {
+                await api("/pay/verify", A);
+                window.kcLast = {
+                  method: "upi",
+                  lines: Object.entries(t).map(([slug, qty]) => ({
+                    slug,
+                    qty,
+                    price: findProduct(slug).r,
+                    size: window.kcSize?.[slug] || "",
+                  })),
+                };
+                rl.current = null;
+                a({});
+                await Hl({ ...st, ...d, payment: void 0 });
+                m({ v: "done" });
+                resolve();
+              } catch (err) {
+                reject(err);
+              }
+            },
+          }).open();
+        });
+      },
     },
     Ba = ({ a: S, label: A, n: Y }) => (
       <button
@@ -1586,7 +1669,7 @@ function App() {
       <Sheet m={d} shop={Ha} />
       {O && !d && <div className="toast">{O}</div>}
       {s && <O1 w={s} done={() => h(null)} />}
-        <PookieWidget shop={Ha} />
+      <PookieWidget shop={Ha} />
     </React.Fragment>
   );
 }
